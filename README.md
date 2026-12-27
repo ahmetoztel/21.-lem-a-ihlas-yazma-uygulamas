@@ -1,0 +1,1 @@
+# 21.-lem-a-ihlas-yazma-uygulamas
