@@ -1,0 +1,10 @@
+build/
+.gradle/
+local.properties
+*.apk
+*.zip
+# İmza anahtarı ve parolası: depoya konmaz
+*.jks
+*.keystore
+imza.properties
+__pycache__/

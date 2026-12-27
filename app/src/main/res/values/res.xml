@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Hatt-ı Nur</string>
+    <color name="ikon_zemin">#1F4D3F</color>
+    <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">#1F4D3F</item>
+        <item name="android:colorPrimary">#1F4D3F</item>
+        <item name="android:windowBackground">#EFE8D8</item>
+        <item name="android:statusBarColor">#EFE8D8</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.hattinur.app'
+    compileSdk 35
+    defaultConfig { applicationId 'com.hattinur.app'; minSdk 26; targetSdk 35; versionCode 2; versionName '2.0' }
+    // Kişisel kurulum anahtarı: aynı anahtarla imzalanan yeni sürüm, yazılanları silmeden üstüne kurulur.
+    // Anahtar ve parolası depoda değildir (imza.properties); yoksa hata ayıklama anahtarıyla imzalanır.
+    def imza = new Properties()
+    def imzaDosyasi = rootProject.file('imza.properties')
+    if (imzaDosyasi.exists()) imzaDosyasi.withInputStream { imza.load(it) }
+    signingConfigs { if (imza) kisisel { storeFile file(imza.storeFile); storePassword imza.storePassword; keyAlias imza.keyAlias; keyPassword imza.keyPassword } }
+    buildTypes { release { signingConfig imza ? signingConfigs.kisisel : signingConfigs.debug; minifyEnabled false } }
+    compileOptions { sourceCompatibility 17; targetCompatibility 17 }
+    androidResources { noCompress 'png' }
+    testOptions { unitTests { includeAndroidResources = true; all { maxParallelForks = 2; testLogging { showStandardStreams = true; exceptionFormat = 'full' }; systemProperty 'robolectric.dependency.repo.url', 'https://maven-central.storage-download.googleapis.com/maven2'; maxHeapSize = '3g' } } }
+}
+dependencies { testImplementation 'junit:junit:4.13.2'; testImplementation 'org.robolectric:robolectric:4.14.1' }
