@@ -9,7 +9,7 @@
 
 ## Derleme
 
-JDK 17+, Gradle 8.14 ve Android SDK 35 gerekir. SDK yolunu `local.properties` dosyasına yazın (`sdk.dir=...`).
+JDK 17+, Gradle 8.14 ve Android SDK 36 gerekir. SDK yolunu `local.properties` dosyasına yazın (`sdk.dir=...`).
 
     gradle testReleaseUnitTest assembleRelease
 

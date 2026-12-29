@@ -8,3 +8,6 @@ local.properties
 *.keystore
 imza.properties
 __pycache__/
+
+# Mağaza paketi
+*.aab

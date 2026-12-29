@@ -95,6 +95,16 @@ public class KulliyatTest {
         KitapActivity k = Robolectric.buildActivity(KitapActivity.class, new Intent().putExtra("kitap", "lemalar")).setup().get(); ShadowLooper.idleMainLooper(); YazTest.goruntu(k, "k_kitap");
         k.suz("IHLAS"); ListView l = liste(k.getWindow().getDecorView()); System.out.println("arama ihlas=" + l.getCount()); assertTrue(l.getCount() >= 1 && l.getCount() < 6);
     }
+    /** Mağaza için telefon ekran görüntüleri. */
+    @Test @Config(sdk = 34, qualifiers = "w411dp-h822dp-420dpi") public void telefonEkranlari() throws Exception {
+        Depo.ayar(c).edit().putBoolean("kalemGoruldu", true).putBoolean("parmak", false).commit();
+        Activity i = Robolectric.buildActivity(YazActivity.class, new Intent().putExtra("hat", 0).putExtra("no", 1)).setup().get();
+        Depo.kaydet(i, Katalog.ihlas, 0, 1, YazTest.ort(i, 0, 1, .4f)); Depo.kaydet(i, Katalog.ihlas, 1, 2, YazTest.ort(i, 1, 2, .3f));
+        for (int h = 0; h < 2; h++) YazTest.goruntu(Robolectric.buildActivity(YazActivity.class, new Intent().putExtra("hat", h).putExtra("no", h + 1)).setup().get(), "t_yaz" + h);
+        MainActivity m = Robolectric.buildActivity(MainActivity.class).setup().get(); ShadowLooper.idleMainLooper(); YazTest.goruntu(m, "t_ana");
+        KitapActivity k = Robolectric.buildActivity(KitapActivity.class, new Intent().putExtra("kitap", "sozler")).setup().get(); ShadowLooper.idleMainLooper(); YazTest.goruntu(k, "t_kitap");
+        BolumActivity b = Robolectric.buildActivity(BolumActivity.class, new Intent()).setup().get(); YazTest.hazir(); YazTest.goruntu(b, "t_bolum");
+    }
     static ListView liste(android.view.View v) {
         if (v instanceof ListView) return (ListView) v;
         if (v instanceof android.view.ViewGroup) for (int i = 0; i < ((android.view.ViewGroup) v).getChildCount(); i++) { ListView l = liste(((android.view.ViewGroup) v).getChildAt(i)); if (l != null) return l; }
